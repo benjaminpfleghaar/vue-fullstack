@@ -1,0 +1,16 @@
+{
+  "name": "vue-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "run-p dev:api dev:web",
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev -w web"
+  },
+  "devDependencies": {
+    "npm-run-all2": "^9.1.0"
+  }
+}
