@@ -7,16 +7,16 @@
   "type": "module",
   "main": "server.ts",
   "scripts": {
+    "type-check": "tsc --noEmit",
     "dev": "tsx watch --env-file=.env server.ts"
   },
   "dependencies": {
     "express": "^5.3.0",
-    "shared": "*",
-    "zod": "^4.6.7"
+    "shared": "*"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
-    "oxfmt": "^0.85.0",
+    "@types/node": "^26.6.12",
     "tsx": "^4.23.16"
   }
 }

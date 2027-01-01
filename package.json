@@ -6,11 +6,22 @@
     "apps/*"
   ],
   "scripts": {
+    "lint": "oxlint",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "dev": "run-p dev:api dev:web",
     "dev:api": "npm run dev -w api",
-    "dev:web": "npm run dev -w web"
+    "dev:web": "npm run dev -w web",
+    "check": "run-p check:api check:shared check:web fmt:check lint",
+    "check:api": "npm run type-check -w api",
+    "check:shared": "npm run type-check -w shared",
+    "check:web": "npm run type-check -w web",
+    "build": "npm run build -w web"
   },
   "devDependencies": {
-    "npm-run-all2": "^9.1.0"
+    "npm-run-all2": "^9.1.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "typescript": "~6.0.3"
   }
 }

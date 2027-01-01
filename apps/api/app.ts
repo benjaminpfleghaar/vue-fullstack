@@ -1,18 +1,18 @@
+import express from "express";
 import { database } from "./data.ts";
 import { feedbackObjectSchema } from "shared";
-import express, { type Request, type Response } from "express";
 
 export const app = express();
 app.use(express.json());
 
-app.get("/api/feedback", (_, res: Response) => {
+app.get("/api/feedback", (_, res) => {
   res.status(200).json({
     success: true,
     message: database,
   });
 });
 
-app.post("/api/feedback", (req: Request, res: Response) => {
+app.post("/api/feedback", (req, res) => {
   const parsed = feedbackObjectSchema.safeParse(req.body);
 
   if (!parsed.success) {
